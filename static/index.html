@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Memory Engine</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div class="app-container glass">
+        <header class="app-header">
+            <div class="logo">
+                <i data-lucide="brain-circuit"></i>
+                <h1>Memory Engine</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="dot"></span> Online
+            </div>
+        </header>
+
+        <main class="app-content">
+            <!-- Left Panel: Input & Management -->
+            <section class="panel input-panel">
+                <div class="section-card">
+                    <h2><i data-lucide="plus-circle"></i> Add Memory</h2>
+                    <p class="subtitle">Store new facts in your long-term memory</p>
+                    <div class="input-group">
+                        <textarea id="memory-input" placeholder="What should I remember? E.g., The team meeting is moved to 10 AM on Tuesdays."></textarea>
+                        <button id="btn-add" class="primary-btn">
+                            <i data-lucide="save"></i> Store
+                        </button>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h2><i data-lucide="search"></i> Search Memory</h2>
+                    <p class="subtitle">Look up raw facts strictly from memory</p>
+                    <div class="input-group">
+                        <input type="text" id="search-input" placeholder="Search a specific fact...">
+                        <button id="btn-search" class="secondary-btn">
+                            <i data-lucide="search"></i> Lookup
+                        </button>
+                    </div>
+                    <div id="search-results" class="results-box hidden"></div>
+                </div>
+                
+                <div class="section-card">
+                    <h2><i data-lucide="hard-drive"></i> Working Memory</h2>
+                    <p class="subtitle">Recently accessed context</p>
+                    <button id="btn-working" class="outline-btn">View Current Context</button>
+                    <div id="working-results" class="results-box hidden"></div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Chat/Ask Interface -->
+            <section class="panel chat-panel">
+                <div class="chat-header">
+                    <h2><i data-lucide="sparkles"></i> AI Assistant</h2>
+                </div>
+                <div class="chat-history" id="chat-history">
+                    <div class="chat-bubble ai animate-in">
+                        <p>Hello! I am your personal AI Memory Engine. I have access to your stored long-term and working memories. Ask me anything!</p>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="ask-input" placeholder="Ask a question based on memories...">
+                    <button id="btn-ask" class="primary-btn icon-only-btn">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/static/app.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>

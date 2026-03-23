@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+faiss-cpu
+numpy
+sentence-transformers
+python-dotenv
+openai
+pydantic
